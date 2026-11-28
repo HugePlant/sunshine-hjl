@@ -475,9 +475,9 @@ namespace config {
     false,  // nv_vdd_force_vsync
     true,  // nv_opengl_vulkan_on_dxgi
     true,  // nv_sunshine_high_power_mode
-    false,  // vdd_keep_enabled
-    false,  // vdd_headless_create_enabled
-    false,  // vdd_reuse (default: recreate VDD for each client)
+    true,  // vdd_keep_enabled (HugePlant: headless host keeps the virtual display between sessions)
+    true,  // vdd_headless_create_enabled (HugePlant: headless host auto-creates the VDD after a stream ends)
+    true,  // vdd_reuse (HugePlant: one shared VDD instead of one per client)
     true,  // vdd_vulkan_hdr_bridge (automatic for HDR VDD sessions)
     {},  // nv_legacy
 
@@ -602,6 +602,7 @@ namespace config {
       "1920x1200"s,
       "3840x2160"s,
       "3840x1600"s,
+      "5120x2160"s,  // HugePlant: 5K2X panel native (5120x2160) for pixel-exact client streams
     },  // supported resolutions
 
     { "60", "90", "120", "144" },  // supported fps (支持小数刷新率)
